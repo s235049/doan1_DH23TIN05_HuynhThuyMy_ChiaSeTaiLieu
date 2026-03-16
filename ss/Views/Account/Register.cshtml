@@ -1,0 +1,61 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@{
+    ViewData["Title"] = "Đăng Ký";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-content">
+    <div class="row">
+        <div class="col-lg-6 offset-lg-3">
+            <div class="main-profile" style="padding: 40px; border-radius: 23px;">
+                <div class="heading-section text-center">
+                    <h4>Tạo Tài Khoản</h4>
+                </div>
+
+                <form asp-action="Register" method="post">
+                    <div class="form-group mb-3">
+                        <label style="color: #666;">Tên đăng nhập</label>
+                        <input type="text" name="UserName" class="form-control" placeholder="Nguyễn Văn A"
+                               style="background-color: #27292a; border: none; color: #fff; border-radius: 20px; padding: 10px 20px;">
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label style="color: #666;">Email</label>
+                        <input type="email" name="Email" class="form-control" placeholder="email@vi-du.com"
+                               style="background-color: #27292a; border: none; color: #fff; border-radius: 20px; padding: 10px 20px;">
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label style="color: #666;">Mật khẩu</label>
+                        <input type="password" name="Password" class="form-control"
+                               style="background-color: #27292a; border: none; color: #fff; border-radius: 20px; padding: 10px 20px;">
+                    </div>
+
+                    <div class="main-button text-center mt-4">
+                        <button type="submit" style="
+                            background: #ec6090;
+                            border: none;
+                            color: #fff;
+                            padding: 12px 30px;      /* Tạo độ rộng cho nút */
+                            border-radius: 25px;     /* Bo góc tròn cực mượt */
+                            font-weight: 500;
+                            transition: all .3s;
+                            display: inline-block;   /* Để nút nằm giữa theo text-center */">
+                            Hoàn Tất Đăng Ký
+                        </button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <span style="color:#aaa;">Bạn đã có tài khoản?</span>
+                        <a href="/Account/Login" style="color:#ec6090; text-decoration:none; margin-left:5px;">
+                            Đăng nhập
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

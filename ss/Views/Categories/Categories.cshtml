@@ -1,0 +1,43 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model IEnumerable<ss.Models.Categories>
+@{
+    ViewData["Title"] = "Danh Mục Tài Liệu";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-content">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="heading-section">
+                <h4>Danh Mục Tài Liệu</h4>
+            </div>
+
+            <div class="row">
+                @if (Model != null && Model.Any()) 
+                {
+                @foreach (var cat in Model)
+                {
+                    @* Dùng @cat.Name, @cat.Icon bình thường *@
+                        <div class="col-lg-3 col-sm-6 mb-4">
+                            @* Thêm thẻ a để tạo link, dùng CategoryId làm ID truyền đi *@
+                            <a asp-controller="Categories" asp-action="Details" asp-route-id="@cat.CategoryId" style="text-decoration: none;">
+                                <div class="item" style="background-color: #27292a; padding: 20px; border-radius: 15px; text-align: center;">
+                                    <em style="color: #fff;">@cat.CategoryName</em>
+                                </div>
+                            </a>
+                        </div>
+                    }
+                }
+                else 
+                {
+                    <p>Chưa có danh mục nào.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

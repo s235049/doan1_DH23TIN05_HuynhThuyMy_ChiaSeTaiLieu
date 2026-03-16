@@ -1,0 +1,64 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@{
+    ViewData["Title"] = "Tài Liệu Của Tôi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-content">
+    <div class="gaming-library">
+        <div class="col-lg-12">
+            <div class="heading-section">
+                <h4>Tài Liệu Đã Đăng</h4>
+            </div>
+
+            <div class="item">
+                <ul>
+                    <li><img src="~/assets/images/game-01.jpg" alt="" class="templatemo-item"></li>
+                    <li><h4>Tên tài liệu</h4><span>Lập trình C#</span></li>
+                    <li><h4>Ngày đăng</h4><span>12/03/2026</span></li>
+                    <!--Nút xem sửa xóa-->
+                    <li style="margin-right: auto;">
+                        <div style="display: flex; gap: 10px;">
+                            <div class="main-border-button"><a asp-action="Details" asp-route-id="1">Xem</a></div>
+                            <div class="main-border-button"><a asp-action="Edit" asp-route-id="1">Sửa</a></div>
+                            <div class="main-border-button border-no-active">
+                                <a asp-action="Delete" asp-route-id="1" onclick="return confirm('Bạn chắc chắn muốn xóa')">Xóa</a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!--Tài liệu đã tải-->
+    <div class="gaming-library mt-5">
+        <div class="col-lg-12">
+            <div class="heading-section">
+                <h4>Tài Liệu Đã Tải</h4>
+            </div>
+
+            <div class="item">
+                <ul>
+                    <li><img src="~/assets/images/game-02.jpg" alt="" class="templatemo-item"></li>
+                    <li><h4>Tên tài liệu</h4><span>Cấu trúc dữ liệu</span></li>
+                    <li><h4>Ngày tải</h4><span>10/03/2026</span></li>
+                    <!--Nút xem cóa -->
+                    <li style="margin-right: auto;">
+                        <div style="display: flex; gap: 10px;">
+                            <div class="main-border-button"><a asp-action="Details" asp-route-id="2">Xem</a></div>
+                            <div class="main-border-button border-no-active">
+                                <a asp-action="DeleteHistory" asp-route-id="2" onclick="return confirm('Bạn chắc chắn muốn xóa')">Xóa</a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

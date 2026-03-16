@@ -1,0 +1,54 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@{
+    ViewData["Title"] = "Đăng Nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-content">
+    <div class="row">
+        <div class="col-lg-6 offset-lg-3">
+            <div class="main-profile" style="padding: 40px; border-radius: 23px;">
+                <div class="heading-section text-center">
+                    <h4>Đăng Nhập</h4>
+                </div>
+
+                <form asp-action="Login" method="post">
+                    <div class="form-group mb-4">
+                        <label style="color: #666; margin-bottom: 10px;">Email / Tên đăng nhập</label>
+                        <input type="text" name="Email" class="form-control" placeholder="Nhập email của bạn..."
+                               style="background-color: #27292a; border: none; color: #fff; border-radius: 20px; padding: 12px 20px;">
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label style="color: #666; margin-bottom: 10px;">Mật khẩu</label>
+                        <input type="password" name="Password" class="form-control" placeholder="Nhập mật khẩu..."
+                               style="background-color: #27292a; border: none; color: #fff; border-radius: 20px; padding: 12px 20px;">
+                    </div>
+
+                    <div class="main-button text-center mt-4">
+                        <button type="submit" style="
+                            background: #ec6090;
+                            border: none;
+                            color: #fff;
+                            padding: 12px 30px;      /* Tạo độ rộng cho nút */
+                            border-radius: 25px;     /* Bo góc tròn cực mượt */
+                            font-weight: 500;
+                            transition: all .3s;
+                            display: inline-block;   /* Để nút nằm giữa theo text-center */">
+                            Đăng Nhập Ngay
+                        </button>
+                    </div>
+                </form>
+
+                <div class="text-center mt-4">
+                    <p style="color: #666;">Chưa có tài khoản? <a asp-action="Register" style="color: #e75e8d;">Đăng ký tại đây</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

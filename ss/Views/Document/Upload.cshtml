@@ -1,0 +1,78 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@* 1. Khai báo Model ở đầu file *@
+@model dynamic
+@{
+    ViewData["Title"] = "Đăng Tài Liệu";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-content">
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <div class="main-profile" style="padding: 40px; border-radius: 23px;">
+                <div class="heading-section text-center">
+                    <h4>Đăng Tài Liệu Mới</h4>
+                </div>
+
+                <form asp-controller="Document" asp-action="Upload" method="post" enctype="multipart/form-data">
+                   
+                    @* 2. Thêm input ẩn để giữ ID, giúp Controller biết là đang sửa tài liệu nào *@ 
+                    @if (Model != null)
+                    {
+                        <input type="hidden" name="Id" value="@Model.Id" />
+                    }
+
+                    <div class="row">
+                        <div class="col-lg-12 mb-4">
+                            <label style="color: #666; margin-bottom: 8px;">Tên tài liệu</label>
+
+                            @* 3. Dùng value="@(Model?.TenTaiLieu)" để hiển thị dữ liệu cũ *@
+                            <input type="text" name="TenTaiLieu" class="form-control"
+                                   value="@(Model?.TenTaiLieu)"
+                                   style="background-color: #27292a; border: none; color: #fff; border-radius: 25px; padding: 12px 25px;">
+                        </div>
+
+                        <div class="col-lg-6 mb-4">
+                            <label style="color: #666; margin-bottom: 8px;">Chuyên ngành</label>
+                            <select name="ChuyenNganh" class="form-select"
+                                    style="background-color: #27292a; border: none; color: #fff; border-radius: 25px; padding: 12px 25px;">
+                                <option value="CNTT">Công nghệ thông tin</option>
+                                <option value="KT">Kinh tế</option>
+                                <option value="NN">Ngoại ngữ</option>
+                            </select>
+                        </div>
+
+                        <div class="col-lg-12 mb-4">
+                            <label style="color: #666; margin-bottom: 8px;">Mô tả nội dung</label>
+
+                            @* 4. TextArea không dùng value mà đặt text giữa thẻ *@
+                            <textarea name="MoTa" rows="3" class="form-control"
+                            style="background-color: #27292a; border: none; color: #fff; border-radius: 20px; padding: 15px 25px;"></textarea>
+                        </div>
+
+                        <div class="col-lg-12 mb-4">
+                            <div style="border: 2px dashed #ec6090; border-radius: 20px; padding: 30px; text-align: center;">
+                                <i class="fa fa-cloud-upload" style="font-size: 40px; color: #ec6090; margin-bottom: 10px;"></i>
+                                <p style="color: #fff;">Kéo thả hoặc nhấn để chọn file (PDF, Docx, Zip...)</p>
+                                <input type="file" name="FileTaiLieu" class="form-control-file" style="margin-top: 10px; color: #666;">
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12 text-center mt-3">
+                            <div class="main-button">
+                                <button type="submit" style="background: #ec6090; border: none; color: #fff; padding: 12px 40px; border-radius: 25px; font-weight: 500;">
+                                    @(Model == null ? "Đăng Ngay" : "Lưu Thay Đổi")
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

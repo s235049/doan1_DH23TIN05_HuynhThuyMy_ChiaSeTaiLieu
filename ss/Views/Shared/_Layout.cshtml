@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ss</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ss.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/assets/css/fontawesome.css">
+    <link rel="stylesheet" href="~/assets/css/templatemo-cyborg-gaming.css">
+</head>
+<body>
+    <header class="header-area header-sticky">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="main-nav">
+                        <!-- ***** Logo Start ***** -->
+                        <a asp-controller="Home" asp-action="Index" class="logo">
+                            <!-- <img src="~/assets/images/logo.png" alt=""> -->
+                            <h3>👩‍💻StudyTogether</h3>
+                        </a>
+                        <!-- ***** Logo End ***** -->
+                        <!-- ***** Search End ***** -->
+                        <div class="search-input">
+                            <form id="search" action="#">
+                                <input type="text" placeholder="Ai Tìm Kiếm" id='searchText' name="searchKeyword" onkeypress="handle" />
+                                <i class="fa fa-search"></i>
+                            </form>
+                        </div>
+                        <!-- ***** Search End ***** -->
+                        <!-- ***** Menu Start ***** -->
+                        <ul class="nav">
+                            <li><a asp-controller="Home" asp-action="Index" class="active">Trang Chủ</a></li>
+                            <li><a asp-controller="Categories" asp-action="Categories">Danh Mục</a></li>
+
+                            <li class="@(ViewContext.RouteData.Values["Action"]?.ToString() == "Upload" ? "active" : "")">
+                                @if (User.Identity.IsAuthenticated)
+                                {
+                                    <a asp-controller="Document" asp-action="Upload">Đăng Tài Liệu</a>
+                                }
+                                else
+                                {
+                                    <a href="javascript:void(0);" onclick="confirmLogin()">Đăng Tài Liệu</a>
+                                }
+                            </li>
+
+                            <li>
+                                @if (User.Identity.IsAuthenticated)
+                                {
+                                    <a asp-controller="Document" asp-action="MyDocuments">Tài Liệu Của Tôi</a>
+                                }
+                                else
+                                {
+                                    <a href="javascript:void(0);" onclick="confirmLogin()">Tài Liệu Của Tôi</a>
+                                }
+                            </li>
+
+                            @* Nút Hồ sơ (Luôn hiển thị) *@
+                            <li>
+                                @if (User.Identity.IsAuthenticated)
+                                {
+                                    <a asp-controller="Account" asp-action="Profile">Hồ Sơ</a>
+                                }
+                                else
+                                {
+                                    <a href="javascript:void(0);" onclick="confirmLogin()">Hồ Sơ</a>
+                                }
+                            </li>
+                        </ul>
+                        <a class='menu-trigger'>
+                            <span>Menu</span>
+                        </a>
+                        <!-- ***** Menu End ***** -->
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            
+            @RenderBody()
+        </main>
+    </div>
+
+   <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <p>
+                        &copy; H.T.M - StudyTogether <a asp-area="" asp-controller="Home"></a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        function confirmLogin() {
+            // Hiển thị thông báo xác nhận
+            var result = confirm("Bạn cần đăng nhập để sử dụng chức năng này! Bấm OK để đăng nhập ngay.");
+
+            if (result) {
+                // Nếu bấm OK: Chuyển sang trang Đăng nhập
+                window.location.href = '/Account/Login';
+            } else {
+                // Nếu bấm Cancel (Hủy): Quay về trang chủ
+                window.location.href = '/Home/Index';
+            }
+        }
+    </script>
+</body>
+</html>
