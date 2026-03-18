@@ -1,0 +1,60 @@
+@model IEnumerable<ss.Models.Categories>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-content">
+    <div class="heading-section"><h4>Quản lý Danh mục</h4></div>
+
+    @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+    {
+        <div class="main-button" style="margin-bottom:15px;">
+            <a asp-action="CreateCategory">Tạo danh mục mới</a>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <table class="table table-hover custom-table">
+        <thead>
+            <tr style="color:#ec6090;">
+                <th>Tên danh mục</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var c in Model)
+                {
+                    <tr>
+                        <td>@c.CategoryName</td>
+                        <td style="display:flex; align-items:center; gap:10px;">
+                            @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                            {
+                                <div class="main-border-button"><a asp-action="EditCategory" asp-route-id="@c.CategoryId">Sửa</a></div>
+                                <form asp-action="DeleteCategory" method="post" onsubmit="return confirm('Bạn có chắc muốn xóa danh mục này?');">
+                                    <input type="hidden" name="id" value="@c.CategoryId" />
+                                    <div class="main-border-button">
+                                        <button type="submit">Xóa</button>
+                                    </div>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr><td colspan="3">Chưa có danh mục nào.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

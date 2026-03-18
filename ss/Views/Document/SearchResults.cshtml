@@ -1,0 +1,54 @@
+@model IEnumerable<ss.Models.Document>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-content">
+    <div class="heading-section"><h4>Kết quả tìm kiếm</h4></div>
+
+    <div class="mb-3">
+        <form asp-controller="Document" asp-action="Search" method="get">
+            <input type="text" name="q" value="@ViewBag.SearchQuery" placeholder="Tìm tài liệu..." style="width:70%; padding:10px; border-radius:10px; background:#27292a; color:#fff; border:none;">
+            <button type="submit" class="btn btn-primary">Tìm</button>
+        </form>
+    </div>
+
+    @if (ViewBag.Suggestions != null && ((IEnumerable<string>)ViewBag.Suggestions).Any())
+    {
+        <div class="mb-3">
+            <strong>Gợi ý từ khóa:</strong>
+            @foreach (var s in (IEnumerable<string>)ViewBag.Suggestions)
+            {
+                <a href="@Url.Action("Search", "Document", new { q = s })" class="btn btn-sm" style="margin:3px; background:#ec6090; color:#fff;">@s</a>
+            }
+        </div>
+    }
+
+    <div>
+        <p>@ViewBag.ResultCount tài liệu được tìm thấy.</p>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var d in Model)
+            {
+                <div class="item">
+                    <ul>
+                        <li><img src="@(string.IsNullOrEmpty(d.ThumbnailPath) ? "~/assets/images/game-02.jpg" : Url.Content("~/uploads/" + d.ThumbnailPath))" class="templatemo-item"></li>
+                        <li>
+                            <h4 style="color: #ffffff;">@d.Title</h4>
+                            <span style="color: #ffffff;">@d.Category?.CategoryName</span>
+                        </li>
+                        <li><span style="color: #ffffff;">@(d.UploadDate.HasValue? d.UploadDate.Value.ToString("dd/MM/yyyy") : "")</span></li>
+                        <li style="margin-right: auto;">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <div class="main-border-button"><a asp-controller="Download" asp-action="Download" asp-route-id="@d.DocumentId">Tải</a></div>
+                        </div>
+                    </ul>
+                </div>
+            }
+        }
+        else
+        {
+            <p>Không có kết quả phù hợp.</p>
+        }
+    </div>
+</div>

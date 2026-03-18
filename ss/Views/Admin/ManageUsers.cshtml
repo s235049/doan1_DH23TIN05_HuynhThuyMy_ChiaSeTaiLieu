@@ -1,14 +1,16 @@
 ﻿@*
     For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 *@
+@model IEnumerable<ss.Models.User>
 @{
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
 <div class="page-content">
     <div class="gaming-library">
-        <div class="heading-section"><h4><em>Quản lý</em> Người dùng</h4></div>
+        <div class="heading-section"><h4>Quản lý Người dùng</h4></div>
         <div class="item">
-            <table class="table" style="color: white; border: none;">
+            <table class="table table-hover custom-table">
                 <thead>
                     <tr style="color: #ec6090;">
                         <th>Tên</th>
@@ -17,14 +19,29 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>Nguyễn Văn A</td>
-                        <td>vana@gmail.com</td>
-                        <td style="display: flex; gap: 10px;">
-                            <div class="main-border-button"><a asp-action="UserProfile" asp-route-id="1">Hồ sơ</a></div>
-                            <div class="main-border-button border-no-active"><a href="#" onclick="return confirm('Xóa người dùng này?')">Xóa</a></div>
-                        </td>
-                    </tr>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var u in Model)
+                        {
+                            <tr>
+                                <td>@u.Username</td>
+                                <td>@u.Email</td>
+                                <td style="display:flex; align-items:center; gap:10px;">
+                                    <div class="main-border-button"><a asp-action="UserProfile" asp-route-id="@u.UserId">Xem hồ sơ</a></div>
+                                    <form asp-action="DeleteUser" method="post" onsubmit="return confirm('Xóa người dùng này?')">
+                                        <input type="hidden" name="id" value="@u.UserId" />
+                                        <div class="main-border-button">
+                                            <button type="submit">Xóa</button>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="4">Không có người dùng nào.</td></tr>
+                    }
                 </tbody>
             </table>
         </div>

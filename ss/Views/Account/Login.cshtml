@@ -17,17 +17,26 @@
                     <h4>Đăng Nhập</h4>
                 </div>
 
+                @if (!string.IsNullOrEmpty(ViewBag.Error))
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
                 <form asp-action="Login" method="post">
                     <div class="form-group mb-4">
                         <label style="color: #666; margin-bottom: 10px;">Email / Tên đăng nhập</label>
-                        <input type="text" name="Email" class="form-control" placeholder="Nhập email của bạn..."
-                               style="background-color: #27292a; border: none; color: #fff; border-radius: 20px; padding: 12px 20px;">
+                        <input type="text" name="email" class="form-control" placeholder="Nhập email hoặc tên đăng nhập..."
+                               style="background-color: #27292a; border: none; color: #fff; border-radius: 20px; padding: 12px 20px;" required>
                     </div>
 
                     <div class="form-group mb-4">
                         <label style="color: #666; margin-bottom: 10px;">Mật khẩu</label>
-                        <input type="password" name="Password" class="form-control" placeholder="Nhập mật khẩu..."
-                               style="background-color: #27292a; border: none; color: #fff; border-radius: 20px; padding: 12px 20px;">
+                        <input id="loginPassword" type="password" name="password" class="form-control" placeholder="Nhập mật khẩu..."
+                               style="background-color: #27292a; border: none; color: #fff; border-radius: 20px; padding: 12px 20px;" required>
+                        <div style="margin-top:8px; color:#cfcfcf; font-size:0.95rem; display:flex; align-items:center; gap:8px;">
+                            <input type="checkbox" id="showLoginPwd" onchange="document.getElementById('loginPassword').type = this.checked ? 'text' : 'password'" />
+                            <label for="showLoginPwd" style="margin:0; color:inherit; cursor:pointer;">Hiện mật khẩu</label>
+                        </div>
                     </div>
 
                     <div class="main-button text-center mt-4">
@@ -47,6 +56,7 @@
 
                 <div class="text-center mt-4">
                     <p style="color: #666;">Chưa có tài khoản? <a asp-action="Register" style="color: #e75e8d;">Đăng ký tại đây</a></p>
+                    <p style="margin-top:8px;"><a asp-action="ForgotPassword" style="color:#e75e8d;">Quên mật khẩu?</a></p>
                 </div>
             </div>
         </div>

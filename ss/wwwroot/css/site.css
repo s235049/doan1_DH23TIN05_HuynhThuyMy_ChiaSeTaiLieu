@@ -26,6 +26,136 @@ body {
   text-align: end;
 }
 
+/* Remove box/background for specific menu links (e.g. account)
+   Do NOT remove padding/line-height so link aligns with other menu items. */
+.nav li a.no-box {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  display: inline-block;
+  /* keep padding and line-height inherited from .main-nav .nav li a */
+  vertical-align: middle;
+}
+
+/* Slightly reduce search input font-size to match menu */
+.search-input input#searchText { font-size: 0.95rem; }
+
+/* Header search form styles (moved from inline) */
+.header-search-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.header-search-input {
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: #27292a;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.06);
+  width: 220px;
+  outline: none;
+  transition: box-shadow .15s;
+  font-size: 0.95rem;
+}
+.header-search-input::placeholder { color: rgba(255,255,255,0.6); }
+.header-search-btn {
+  background: #ec6090;
+  border: none;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 18px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.header-search-btn:hover { opacity: 0.95; }
+
+/* Layout: center logo, search and menu on one line */
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* center the group in the header */
+  gap: 24px;
+}
+.main-nav .logo { display: flex; align-items: center; margin: 0; }
+.main-nav .logo h4 { margin: 0; line-height: 1; font-size: 1.4rem; font-weight: 600; display:flex; align-items:center; gap:8px; }
+.main-nav .logo h4 .logo-icon { font-size: 1.6rem; }
+.search-input { display: flex; align-items: center; }
+.main-nav .nav { display: flex; gap: 8px; align-items: center; margin: 0; padding: 0; list-style: none; }
+.main-nav .nav li { display: inline-block; }
+
+/* Ensure menu-trigger (mobile) stays visible but not breaking layout */
+.menu-trigger { display: none; }
+
+@media (max-width: 991px) {
+  .main-nav { justify-content: space-between; }
+  .menu-trigger { display: inline-block; }
+  .main-nav .nav { display: none; }
+}
+
+/* Ensure menu links align and hover consistently */
+.main-nav .nav li a {
+  display: inline-block;
+  padding: 8px 12px;
+  line-height: 1.2;
+  vertical-align: middle;
+  /* unified hover transition for menu items (no translate to match 'Tài khoản') */
+  transition: color .18s ease, background .18s ease, opacity .18s ease;
+}
+.main-nav .nav li a:hover,
+.main-nav .nav li.active > a {
+  color: #ec6090 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: 0.95;
+}
+
+/* Rounded button style for primary menu items (except links with .no-box) */
+.main-nav .nav li a:not(.no-box) {
+  border: 1px solid transparent;
+  border-radius: 12px; /* rounded corners */
+  padding: 6px 14px; /* slightly larger padding to look like button */
+  background: transparent;
+}
+.main-nav .nav li a:not(.no-box):hover,
+.main-nav .nav li.active > a:not(.no-box) {
+  border-color: #ec6090; /* highlight border on hover/active */
+  background: rgba(236,96,144,0.06);
+  color: #ec6090 !important;
+}
+.main-nav .nav li a:not(.no-box):focus {
+  outline: none;
+  box-shadow: 0 0 0 0.12rem rgba(236,96,144,0.12);
+}
+
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+.main-border-button button {
+    background: none;
+    border: 1px solid #dddddd;
+    color: #dddddd;
+    padding: 8px 18px; /* cân trên dưới */
+    border-radius: 25px; /* bo tròn hơn */
+    cursor: pointer;
+    font: inherit;
+    line-height: 1; /* tránh lệch chữ */
+    display: inline-flex;
+    align-items: center; /* căn giữa theo chiều dọc */
+    justify-content: center;
+}
+
+.custom-table {
+    background-color: #1f2122;
+}
+
+    .custom-table td,
+    .custom-table th {
+        background-color: #1f2122;
+        color: white !important;
+    }
+
+.custom-table tr:hover td {
+        background-color: #27292a;
+    }

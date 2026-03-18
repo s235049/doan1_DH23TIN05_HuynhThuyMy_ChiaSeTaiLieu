@@ -13,6 +13,8 @@ public partial class User
 
     public string? Email { get; set; }
 
+    public bool EmailConfirmed { get; set; }
+
     public int? RoleId { get; set; }
 
     public bool? IsLocked { get; set; }

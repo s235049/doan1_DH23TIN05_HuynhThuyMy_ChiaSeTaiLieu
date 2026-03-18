@@ -20,21 +20,40 @@
                         <!-- ***** Logo Start ***** -->
                         <a asp-controller="Home" asp-action="Index" class="logo">
                             <!-- <img src="~/assets/images/logo.png" alt=""> -->
-                            <h3>👩‍💻StudyTogether</h3>
+                            <h4>👩‍💻StudyTogether</h4>
                         </a>
                         <!-- ***** Logo End ***** -->
                         <!-- ***** Search End ***** -->
                         <div class="search-input">
-                            <form id="search" action="#">
-                                <input type="text" placeholder="Ai Tìm Kiếm" id='searchText' name="searchKeyword" onkeypress="handle" />
-                                <i class="fa fa-search"></i>
+                            <form id="search" class="header-search-form" asp-controller="Document" asp-action="Search" method="get">
+                                <input type="text" placeholder="Tìm tài liệu, từ khóa..." id="searchText" name="q" class="header-search-input" />
+                                <button type="submit" class="header-search-btn">Tìm</button>
                             </form>
                         </div>
                         <!-- ***** Search End ***** -->
                         <!-- ***** Menu Start ***** -->
+                        @{ var isAdmin = User.Identity.IsAuthenticated && User.IsInRole("Admin"); }
                         <ul class="nav">
-                            <li><a asp-controller="Home" asp-action="Index" class="active">Trang Chủ</a></li>
-                            <li><a asp-controller="Categories" asp-action="Categories">Danh Mục</a></li>
+                            <li class="@((isAdmin && ViewContext.RouteData.Values["Controller"]?.ToString() == "Admin") || (!isAdmin && ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["Action"]?.ToString() == "Index") ? "active" : "")">
+                                @if (isAdmin)
+                                {
+                                    <a asp-controller="Admin" asp-action="ManageUsers">Người dùng</a>
+                                }
+                                else
+                                {
+                                    <a asp-controller="Home" asp-action="Index">Trang Chủ</a>
+                                }
+                            </li>
+                            <li class="@((isAdmin && ViewContext.RouteData.Values["Controller"]?.ToString() == "Admin" && ViewContext.RouteData.Values["Action"]?.ToString() == "ManageCategories") || (!isAdmin && ViewContext.RouteData.Values["Controller"]?.ToString() == "Categories") ? "active" : "")">
+                                @if (isAdmin)
+                                {
+                                    <a asp-controller="Admin" asp-action="ManageCategories">Danh mục</a>
+                                }
+                                else
+                                {
+                                    <a asp-controller="Categories" asp-action="Categories">Danh Mục</a>
+                                }
+                            </li>
 
                             <li class="@(ViewContext.RouteData.Values["Action"]?.ToString() == "Upload" ? "active" : "")">
                                 @if (User.Identity.IsAuthenticated)
@@ -47,10 +66,17 @@
                                 }
                             </li>
 
-                            <li>
+                            <li class="@((isAdmin && ViewContext.RouteData.Values["Controller"]?.ToString() == "Admin" && ViewContext.RouteData.Values["Action"]?.ToString() == "ManageDocuments") || (!isAdmin && ViewContext.RouteData.Values["Controller"]?.ToString() == "Document" && ViewContext.RouteData.Values["Action"]?.ToString() == "MyDocuments") ? "active" : "")">
                                 @if (User.Identity.IsAuthenticated)
                                 {
-                                    <a asp-controller="Document" asp-action="MyDocuments">Tài Liệu Của Tôi</a>
+                                    if (isAdmin)
+                                    {
+                                        <a asp-controller="Admin" asp-action="ManageDocuments">Tài Liệu</a>
+                                    }
+                                    else
+                                    {
+                                        <a asp-controller="Document" asp-action="MyDocuments">Tài Liệu Của Tôi</a>
+                                    }
                                 }
                                 else
                                 {
@@ -58,15 +84,15 @@
                                 }
                             </li>
 
-                            @* Nút Hồ sơ (Luôn hiển thị) *@
-                            <li>
-                                @if (User.Identity.IsAuthenticated)
+                            @* Nút Tài khoản (đồng bộ với menu khác) *@
+                            <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Account" ? "active" : "")">
+                            @if (User.Identity.IsAuthenticated)
                                 {
-                                    <a asp-controller="Account" asp-action="Profile">Hồ Sơ</a>
+                                    <a asp-controller="Account" asp-action="Profile" class="no-box">Tài khoản</a>
                                 }
                                 else
                                 {
-                                    <a href="javascript:void(0);" onclick="confirmLogin()">Hồ Sơ</a>
+                                    <a href="javascript:void(0);" onclick="confirmLogin()" class="no-box">Tài khoản</a>
                                 }
                             </li>
                         </ul>

@@ -26,6 +26,8 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     {
         options.LoginPath = "/Account/Login"; // Tự chuyển hướng về đây nếu chưa đăng nhập
     });
+// Đăng ký dịch vụ authorization (khuyến nghị)
+builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
@@ -38,21 +40,90 @@ if (!app.Environment.IsDevelopment())
 }
 
 
-
 app.UseHttpsRedirection();
+
+// Serve wwwroot static files
+app.UseStaticFiles();
+
 app.UseRouting();
 
-app.UseAuthentication();
+// Session should be enabled before authentication if your app relies on session during sign-in
+app.UseSession();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapStaticAssets();
-
-app.UseSession(); // Dòng này cực kỳ quan trọng, phải đặt đúng chỗ
+// Map controller routes
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
+// Seed roles and admin user (safe for development/demo)
+using (var scope = app.Services.CreateScope())
+{
+    try
+    {
+        var services = scope.ServiceProvider;
+        var context = services.GetRequiredService<StorageShareContext>();
+        // Ensure database is available
+        context.Database.EnsureCreated();
+
+        // Create roles if missing
+        var adminRole = context.Roles.FirstOrDefault(r => r.RoleName == "Admin");
+        if (adminRole == null)
+        {
+            adminRole = new Role { RoleName = "Admin" };
+            context.Roles.Add(adminRole);
+            context.SaveChanges();
+        }
+        var userRole = context.Roles.FirstOrDefault(r => r.RoleName == "User");
+        if (userRole == null)
+        {
+            userRole = new Role { RoleName = "User" };
+            context.Roles.Add(userRole);
+            context.SaveChanges();
+        }
+
+        // Ensure an admin account exists
+        var adminUser = context.Users.FirstOrDefault(u => u.Username == "Admin" || u.Email == "admin@example.com");
+        var hasher = new Microsoft.AspNetCore.Identity.PasswordHasher<User>();
+        if (adminUser == null)
+        {
+            adminUser = new User
+            {
+                Username = "Admin",
+                Email = "admin@example.com",
+                CreatedAt = DateTime.UtcNow,
+                IsLocked = false,
+                EmailConfirmed = true,
+                RoleId = adminRole.RoleId
+            };
+            // default password: Admin@123 (you should change it)
+            adminUser.Password = hasher.HashPassword(adminUser, "Admin@123");
+            context.Users.Add(adminUser);
+            context.SaveChanges();
+        }
+        else
+        {
+            // Ensure role is Admin
+            if (adminUser.RoleId != adminRole.RoleId)
+            {
+                adminUser.RoleId = adminRole.RoleId;
+            }
+            // If stored password appears plain equal to default, migrate to hash
+            var verify = Microsoft.AspNetCore.Identity.PasswordVerificationResult.Failed;
+            try { verify = hasher.VerifyHashedPassword(adminUser, adminUser.Password ?? string.Empty, "Admin@123"); } catch { verify = Microsoft.AspNetCore.Identity.PasswordVerificationResult.Failed; }
+            if (verify == Microsoft.AspNetCore.Identity.PasswordVerificationResult.Failed && (adminUser.Password ?? string.Empty) == "Admin@123")
+            {
+                adminUser.Password = hasher.HashPassword(adminUser, "Admin@123");
+            }
+            context.SaveChanges();
+        }
+    }
+    catch
+    {
+        // ignore seeding errors in demo
+    }
+}
 
 app.Run();

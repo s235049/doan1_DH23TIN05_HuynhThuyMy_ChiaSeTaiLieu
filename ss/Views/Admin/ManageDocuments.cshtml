@@ -1,32 +1,47 @@
 ﻿@*
     For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 *@
+@model IEnumerable<ss.Models.Document>
 @{
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
 <div class="page-content">
-    <div class="search-input mb-4">
-        <form action="#"><input type="text" placeholder="Tìm tên tài liệu..." style="width:100%; padding:15px; border-radius:25px; background:#27292a; color:#fff; border:none;"></form>
-    </div>
+    @* Search removed as requested *@
 
     <div class="gaming-library">
         <div class="heading-section">
-            <h4><em>Quản lý</em> Tài liệu</h4>
-            <div class="main-button" style="float: right; transform: translateY(-40px);">
-                <a asp-controller="Document" asp-action="Upload">Đăng tài liệu mới</a>
-            </div>
+            <h4>Quản lý Tài liệu</h4>
         </div>
 
-        <div class="item">
-            <ul>
-                <li><img src="~/assets/images/game-01.jpg" class="templatemo-item"></li>
-                <li><h4>Tên</h4><span>Lập trình C#</span></li>
-                <li style="margin-left:auto; display:flex; gap:10px;">
-                    <div class="main-border-button"><a href="#">Xem</a></div>
-                    <div class="main-border-button"><a href="#">Tải</a></div>
-                    <div class="main-border-button border-no-active"><a href="#">Xóa</a></div>
-                </li>
-            </ul>
-        </div>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var d in Model)
+            {
+                <div class="item">
+                    <ul>
+                        <li><img src="@(string.IsNullOrEmpty(d.ThumbnailPath) ? "~/assets/images/game-01.jpg" : Url.Content("~/uploads/" + d.ThumbnailPath))" class="templatemo-item"></li>
+                        <li><h4>@d.Title</h4><span>@d.Category?.CategoryName</span></li>
+
+                        <li style="margin-right: auto;">
+                            <div style="display:flex; align-items:center; gap:10px;">
+                            <div class="main-border-button"><a asp-controller="Download" asp-action="Download" asp-route-id="@d.DocumentId">Tải</a></div>
+                            <form asp-controller="Document" asp-action="Delete" method="post" onsubmit="return confirm('Xóa tài liệu này?')">
+                                <input type="hidden" name="id" value="@d.DocumentId" />
+                                <div class="main-border-button">
+                                    <button type="submit">Xóa</button>
+                                </div>
+                            </form>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+            }
+        }
+        else
+        {
+            <p>Không tìm thấy tài liệu.</p>
+        }
     </div>
 </div>

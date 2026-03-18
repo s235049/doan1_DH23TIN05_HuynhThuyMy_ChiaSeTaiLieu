@@ -48,19 +48,19 @@
                         <div class="col-lg-4 align-self-center">
                             <div class="main-info header-text">
                                 <span>Đang hoạt động</span>
-                                <h4>Tên Người Dùng</h4>
-                                <p>Bạn đã đóng góp nhiều tài liệu hữu ích cho cộng đồng. Tiếp tục phát huy nhé!</p>
+                                <h4>@(User?.Identity?.IsAuthenticated == true ? User.Identity.Name : "Tên Người Dùng")</h4>
+                                <p>Rất vui vì bạn đã chọn là một thành viên của StudyTogether</p>
                                 <div class="main-border-button">
                                     <a asp-controller="Account" asp-action="Logout">Đăng xuất</a>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg-4 align-self-center">
+                        <!--div class="col-lg-4 align-self-center">
                             <ul>
-                                <li>Tài liệu đã tải <span>12</span></li>
-                                <li>Tài liệu đã đăng <span>5</span></li>
+                                <li>Tài liệu đã tải <span>@(ViewBag.DownloadedCount ?? 0)</span></li>
+                                <li>Tài liệu đã đăng <span>@(ViewBag.UploadedCount ?? 0)</span></li>
                             </ul>
-                        </div>
+                        </div-->
                     </div>
                 </div>
             </div>

@@ -24,5 +24,22 @@ namespace ss.Controllers
             var categories = _context.Categories.ToList();
             return View(categories);
         }
+
+        // Thêm vào trong CategoriesController.cs
+        public IActionResult Details(int id)
+        {
+            // Tìm danh mục để lấy tên hiển thị
+            var category = _context.Categories.Find(id);
+            if (category == null) return NotFound();
+
+            // Lọc các tài liệu có CategoryId tương ứng
+            // Lưu ý: Đảm bảo trong bảng Documents của bạn có cột CategoryId
+            var documents = _context.Documents
+                .Where(d => d.CategoryId == id)
+                .ToList();
+
+            ViewBag.CategoryName = category.CategoryName;
+            return View(documents);
+        }
     }
 }

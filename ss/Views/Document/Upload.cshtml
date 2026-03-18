@@ -4,7 +4,7 @@
 @{
 }
 @* 1. Khai báo Model ở đầu file *@
-@model dynamic
+@model ss.Models.Document
 @{
     ViewData["Title"] = "Đăng Tài Liệu";
     Layout = "~/Views/Shared/_Layout.cshtml";
@@ -18,40 +18,50 @@
                     <h4>Đăng Tài Liệu Mới</h4>
                 </div>
 
+                @if (!string.IsNullOrEmpty(ViewBag.Error))
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
                 <form asp-controller="Document" asp-action="Upload" method="post" enctype="multipart/form-data">
-                   
+                    @Html.AntiForgeryToken()
                     @* 2. Thêm input ẩn để giữ ID, giúp Controller biết là đang sửa tài liệu nào *@ 
-                    @if (Model != null)
+                    @if (Model != null && Model.DocumentId != 0)
                     {
-                        <input type="hidden" name="Id" value="@Model.Id" />
+                        <input type="hidden" name="DocumentId" value="@Model.DocumentId" />
                     }
 
                     <div class="row">
                         <div class="col-lg-12 mb-4">
                             <label style="color: #666; margin-bottom: 8px;">Tên tài liệu</label>
 
-                            @* 3. Dùng value="@(Model?.TenTaiLieu)" để hiển thị dữ liệu cũ *@
-                            <input type="text" name="TenTaiLieu" class="form-control"
-                                   value="@(Model?.TenTaiLieu)"
+                            @* 3. Dùng value để hiển thị dữ liệu cũ; name khớp với model Document.Title *@
+                            <input type="text" name="Title" class="form-control"
+                                   value="@(Model?.Title)"
                                    style="background-color: #27292a; border: none; color: #fff; border-radius: 25px; padding: 12px 25px;">
                         </div>
 
                         <div class="col-lg-6 mb-4">
                             <label style="color: #666; margin-bottom: 8px;">Chuyên ngành</label>
-                            <select name="ChuyenNganh" class="form-select"
+                            <select name="CategoryId" class="form-select"
                                     style="background-color: #27292a; border: none; color: #fff; border-radius: 25px; padding: 12px 25px;">
-                                <option value="CNTT">Công nghệ thông tin</option>
-                                <option value="KT">Kinh tế</option>
-                                <option value="NN">Ngoại ngữ</option>
+                                @if (ViewBag.Categories != null)
+                                {
+                                    foreach (var c in (List<ss.Models.Categories>)ViewBag.Categories)
+                                    {
+                                        var optionHtml = $"<option value=\"{c.CategoryId}\" {(Model?.CategoryId == c.CategoryId ? "selected=\"selected\"" : "")}>{c.CategoryName}</option>";
+                                        @Html.Raw(optionHtml)
+                                    }
+                                }
                             </select>
                         </div>
 
                         <div class="col-lg-12 mb-4">
                             <label style="color: #666; margin-bottom: 8px;">Mô tả nội dung</label>
 
-                            @* 4. TextArea không dùng value mà đặt text giữa thẻ *@
-                            <textarea name="MoTa" rows="3" class="form-control"
-                            style="background-color: #27292a; border: none; color: #fff; border-radius: 20px; padding: 15px 25px;"></textarea>
+                            @* 4. TextArea không dùng value mà đặt text giữa thẻ. name khớp Document.Description *@
+                            <textarea name="Description" rows="3" class="form-control"
+                            style="background-color: #27292a; border: none; color: #fff; border-radius: 20px; padding: 15px 25px;">@(Model?.Description)</textarea>
                         </div>
 
                         <div class="col-lg-12 mb-4">

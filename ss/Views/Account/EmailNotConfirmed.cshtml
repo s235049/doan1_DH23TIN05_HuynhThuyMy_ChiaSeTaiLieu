@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "Email chưa xác nhận";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-content">
+    <div class="row">
+        <div class="col-lg-6 offset-lg-3">
+            <div class="main-profile" style="padding: 40px; border-radius: 23px;">
+                <div class="heading-section text-center">
+                    <h4>Email chưa được xác nhận</h4>
+                </div>
+
+                <p>Bạn cần xác nhận email trước khi sử dụng chức năng này. Vui lòng kiểm tra hộp thư để tìm email xác nhận. Nếu bạn chưa nhận được, bạn có thể gửi lại yêu cầu xác nhận.</p>
+
+                <div class="text-center mt-4">
+                    <a asp-action="ForgotPassword" class="btn btn-primary">Gửi lại email xác nhận</a>
+                    <a asp-action="Profile" class="btn btn-link">Quay về hồ sơ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
